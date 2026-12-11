@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "neoboost",
+  "version": "${version}",
+  "name": "Neo Boost",
+  "description": "Holds a steady frame rate on Apple silicon laptops: an adaptive governor trades view distance and effects for a locked 60 FPS, restores them when there is headroom, and keeps heap use in check.",
+  "authors": ["SubToFeralsloth11"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.neoboost.NeoBoost"] },
+  "mixins": ["neoboost.mixins.json"],
+  "depends": { "fabricloader": ">=0.19", "fabric-api": "*", "minecraft": "${range}" }
+}
