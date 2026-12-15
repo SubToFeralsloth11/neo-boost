@@ -103,8 +103,8 @@ public final class NeoBoost implements ClientModInitializer {
     /** Called at the start of every frame on the render thread. */
     public static void onFrame(long now) {
         Minecraft mc = Minecraft.getInstance();
-        if (!config.enabled || now < settleUntil || mc.level == null || mc.player == null || mc.gui.screen() != null
-                || mc.gui.overlay() != null || mc.isPaused() || !mc.isWindowActive()) {
+        if (!config.enabled || now < settleUntil || mc.level == null || mc.player == null || GuiState.screenOpen(mc)
+                || GuiState.overlayOpen(mc) || mc.isPaused() || !mc.isWindowActive()) {
             windowStart = 0;
             return;
         }
@@ -181,7 +181,7 @@ public final class NeoBoost implements ClientModInitializer {
             }
             seenLevel = level;
         }
-        if (applied != null && mc.gui.screen() == null) {
+        if (applied != null && !GuiState.screenOpen(mc)) {
             Snapshot current = Snapshot.capture(mc.options);
             if (!current.equals(applied)) {
                 // The player changed a setting themselves: that becomes their new choice.

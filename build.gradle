@@ -1,12 +1,14 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' }
 def mc = project.findProperty('mc') ?: '26.2'
 def deps = [
+  '26.1.2': [loader: '0.19.3', api: '0.152.1+26.1.2', range: '>=26.1.2 <26.2'],
   '26.2': [loader: '0.19.3', api: '0.156.0+26.2', range: '>=26.2 <26.3'],
   '26.4': [loader: '0.20.1', api: '0.169.3+26.4', range: '>=26.4 <26.5'],
 ][mc]
 version = "1.0.0+${mc}"
 group = 'dev.neoboost'
 base { archivesName = 'neo-boost' }
+sourceSets { main { java { srcDir "src/mc${mc}/java" } } }
 dependencies {
   minecraft "com.mojang:minecraft:${mc}"
   implementation "net.fabricmc:fabric-loader:${deps.loader}"
